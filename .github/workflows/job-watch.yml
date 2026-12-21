@@ -1,0 +1,26 @@
+name: India technical openings
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['job-watch/**', '.github/workflows/job-watch.yml']
+permissions:
+  contents: read
+concurrency: job-watch
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s job-watch
+      - run: python3 job-watch/scan.py > openings.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openings
+          path: openings.json
+          retention-days: 3
