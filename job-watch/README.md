@@ -14,3 +14,5 @@ python3 job-watch/scan.py > openings.json
 To exclude previously reviewed jobs locally, pass the path to a private JSON array of job keys as the first argument. Each scheduled snapshot is complete so that a missed run does not lose leads. Compare keys across snapshots before applying.
 
 This scanner has read-only repository access. It never submits forms. Application handling and cross-run history belong in a separate private process. Keep personal data, credentials, application history and résumés out of this repository and its artifacts.
+
+For India, the nominal scheduled start is 47 minutes past each hour (IST). To start an immediate scan, open the workflow link above and choose **Run workflow** on the `main` branch. Changes under `job-watch/` on `main` also trigger a scan.
